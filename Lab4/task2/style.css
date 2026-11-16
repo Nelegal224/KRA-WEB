@@ -1,0 +1,259 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --on: #39ff6a;          /* цвет горящего сегмента */
+    --h: 120px;             /* высота одной цифры (окна) */
+    --w: 64px;              /* ширина одной цифры */
+    --t: 11px;              /* толщина сегмента */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: radial-gradient(circle at center, #2a2f3a, #0d0f14);
+    font-family: Arial, sans-serif;
+    color: #ddd;
+}
+
+h1 {
+    margin: 0;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+/* ================= Корпус часов ================= */
+.clock {
+    padding: 30px 40px 20px;
+    border-radius: 20px;
+    background: linear-gradient(#2b2b2b, #151515);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 2px 2px rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: appear 1.2s ease-out;
+}
+
+.clock:hover {
+    transform: scale(1.05) rotateX(8deg);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px -10px var(--on);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.screen {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 25px;
+    border-radius: 10px;
+    background: #050805;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+/* ================= Окно с лентой цифр ================= */
+.window {
+    height: var(--h);
+    overflow: hidden;
+}
+
+.strip {
+    /* --n — количество значений, --p — период полного оборота ленты */
+    animation: roll calc(var(--p) * 1s) steps(var(--n)) infinite;
+}
+
+@keyframes roll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(var(--n) * var(--h) * -1));
+    }
+}
+
+.value {
+    height: var(--h);
+    display: flex;
+    gap: 10px;
+}
+
+/* ================= 7-сегментная цифра ================= */
+.digit {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+}
+
+.seg {
+    position: absolute;
+    background: var(--on);
+    opacity: 0.07;
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+.seg.on {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--on), 0 0 18px var(--on);
+}
+
+/* горизонтальные сегменты: a — верх, g — середина, d — низ */
+.seg.a, .seg.g, .seg.d {
+    left: calc(var(--t) / 2 + 2px);
+    width: calc(var(--w) - var(--t) - 4px);
+    height: var(--t);
+    clip-path: polygon(0 50%, 15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%);
+}
+
+.seg.a { top: 0; }
+.seg.g { top: calc(50% - var(--t) / 2); }
+.seg.d { bottom: 0; }
+
+/* вертикальные сегменты: f, b — сверху; e, c — снизу */
+.seg.b, .seg.c, .seg.e, .seg.f {
+    width: var(--t);
+    height: calc(var(--h) / 2 - var(--t) / 2 - 2px);
+    clip-path: polygon(50% 0, 100% 15%, 100% 85%, 50% 100%, 0 85%, 0 15%);
+}
+
+.seg.f { left: 0; top: calc(var(--t) / 2 + 1px); }
+.seg.b { right: 0; top: calc(var(--t) / 2 + 1px); }
+.seg.e { left: 0; bottom: calc(var(--t) / 2 + 1px); }
+.seg.c { right: 0; bottom: calc(var(--t) / 2 + 1px); }
+
+/* ================= Мигающее двоеточие ================= */
+.colon {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    width: 14px;
+    animation: blink 1s steps(1) infinite;
+}
+
+.colon span {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--on);
+    box-shadow: 0 0 8px var(--on), 0 0 18px var(--on);
+    transform: skewX(-6deg);
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.1;
+    }
+}
+
+/* ================= Полоса секунд ================= */
+.progress {
+    margin-top: 15px;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--on);
+    box-shadow: 0 0 8px var(--on);
+    transform-origin: left center;
+    animation: progress 60s linear infinite;
+    transition: background 0.6s ease;
+}
+
+@keyframes progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.labels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #777;
+}
+
+/* ================= Кнопки выбора цвета ================= */
+.themes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.theme {
+    padding: 8px 18px;
+    border: 2px solid var(--c);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--c);
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.theme:hover {
+    background: var(--c);
+    color: #111;
+    transform: translateY(-3px);
+}
+
+.theme:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* ================= Адаптивность ================= */
+@media (max-width: 640px) {
+    :root {
+        --h: 60px;
+        --w: 32px;
+        --t: 6px;
+    }
+
+    .clock {
+        padding: 15px;
+    }
+
+    .screen {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .value {
+        gap: 5px;
+    }
+
+    .colon {
+        gap: 16px;
+        width: 7px;
+    }
+
+    .colon span {
+        width: 7px;
+        height: 7px;
+    }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 5 — JavaScript (вариант 4)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Лабораторная работа №5. JavaScript</h1>
+    <p>Вариант 4. Результаты выводятся на страницу и в консоль браузера (F12 &rarr; Console).</p>
+</header>
+
+<main>
+    <!-- ================= Задание 1 ================= -->
+    <section class="card">
+        <h2>Задание 1. Високосный год</h2>
+        <p class="task">Дан год. Определить, високосный это год или нет. Вывести в консоль соответствующую надпись, а также количество дней в году.</p>
+        <div class="controls">
+            <input type="number" id="year" value="2024" step="1">
+            <button id="btnYear">Проверить</button>
+        </div>
+        <div class="output" id="outYear"></div>
+    </section>
+
+    <!-- ================= Задание 2 ================= -->
+    <section class="card">
+        <h2>Задание 2. Обработка массива действительных чисел</h2>
+        <p class="task">
+            <b>Часть А</b> (без методов объекта Array): сумма элементов массива между первым и последним элементами,
+            удовлетворяющими условию: модуль разности квадратного и кубического корня из этого числа не превосходит 10<sup>-5</sup>.<br>
+            <b>Часть Б</b> (с методами Array): удалить из массива все элементы, модуль целой части которых — число, сумма цифр которого чётная.
+        </p>
+        <div class="controls">
+            <input type="text" id="array" value="3.5, 1, 2.2, -4.8, 10.1, 0, 7.3, 1, 12.6">
+            <button id="btnArray">Вычислить</button>
+            <button id="btnRandom" class="secondary">Случайный массив</button>
+        </div>
+        <div class="output" id="outArray"></div>
+    </section>
+
+    <!-- ================= Задание 4 ================= -->
+    <section class="card">
+        <h2>Задание 4. Обработка строк</h2>
+        <p class="task">Дана строка. Поделить строку на фрагменты по 3 символа в каждой.</p>
+        <div class="controls">
+            <input type="text" id="str" value="Программирование на JavaScript">
+            <button id="btnStr">Разделить</button>
+        </div>
+        <div class="output" id="outStr"></div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

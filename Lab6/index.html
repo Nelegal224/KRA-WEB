@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Формуляр читателя библиотеки — валидация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <h1>Формуляр читателя библиотеки</h1>
+    <p class="hint">Поля, отмеченные <span class="req">*</span>, обязательны для заполнения</p>
+
+    <form id="readerForm" class="form" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+        <!-- ===== Личные данные ===== -->
+        <fieldset>
+            <legend>Личные данные</legend>
+
+            <div class="row">
+                <label for="lastName">Фамилия <span class="req">*</span></label>
+                <input type="text" id="lastName" name="lastName" placeholder="Фамилия *" required>
+            </div>
+            <div class="row">
+                <label for="firstName">Имя <span class="req">*</span></label>
+                <input type="text" id="firstName" name="firstName" placeholder="Имя *" required>
+            </div>
+            <div class="row">
+                <label for="middleName">Отчество</label>
+                <input type="text" id="middleName" name="middleName" placeholder="Отчество">
+            </div>
+            <div class="row">
+                <label for="birthDate">Дата рождения <span class="req">*</span></label>
+                <input type="text" id="birthDate" name="birthDate" placeholder="Дата рождения *"
+                       onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" required>
+            </div>
+            <div class="row">
+                <span class="label-title">Пол <span class="req">*</span></span>
+                <div class="options">
+                    <span class="mobile-caption">Пол *</span>
+                    <span class="opt"><input type="radio" id="male" name="gender" value="Мужской" required> <label class="inline" for="male">Мужской</label></span>
+                    <span class="opt"><input type="radio" id="female" name="gender" value="Женский"> <label class="inline" for="female">Женский</label></span>
+                </div>
+            </div>
+            <div class="row">
+                <label for="passport">Паспорт (серия и номер) <span class="req">*</span></label>
+                <input type="text" id="passport" name="passport" placeholder="Паспорт: 1234 567890 *"
+                       pattern="\d{4}\s?\d{6}" maxlength="11" required>
+            </div>
+            <div class="row">
+                <label for="photo">Фотография</label>
+                <div class="file-wrap">
+                    <span class="mobile-caption">Фотография</span>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- ===== Контакты ===== -->
+        <fieldset>
+            <legend>Контактная информация</legend>
+
+            <div class="row">
+                <label for="address">Домашний адрес <span class="req">*</span></label>
+                <textarea id="address" name="address" rows="3" placeholder="Домашний адрес *" required></textarea>
+            </div>
+            <div class="row">
+                <label for="phone">Телефон <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="Телефон: +7 (999) 123-45-67 *" required>
+            </div>
+            <div class="row">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="E-mail">
+            </div>
+        </fieldset>
+
+        <!-- ===== Сведения для библиотеки ===== -->
+        <fieldset>
+            <legend>Сведения о читателе</legend>
+
+            <div class="row">
+                <label for="ticket">Номер читательского билета <span class="req">*</span></label>
+                <input type="number" id="ticket" name="ticket" min="1" max="999999" placeholder="Номер читательского билета *" required>
+            </div>
+            <div class="row">
+                <label for="category">Категория читателя <span class="req">*</span></label>
+                <select id="category" name="category" required>
+                    <option value="" disabled selected>Категория читателя *</option>
+                    <optgroup label="Учащиеся">
+                        <option>Школьник</option>
+                        <option>Студент</option>
+                        <option>Аспирант</option>
+                    </optgroup>
+                    <optgroup label="Взрослые">
+                        <option>Работающий</option>
+                        <option>Пенсионер</option>
+                        <option>Преподаватель</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="row">
+                <label for="workplace">Место работы / учёбы</label>
+                <input type="text" id="workplace" name="workplace" list="places" placeholder="Место работы / учёбы">
+                <datalist id="places">
+                    <option value="МГУ им. М. В. Ломоносова">
+                    <option value="МГТУ им. Н. Э. Баумана">
+                    <option value="НИУ ВШЭ">
+                    <option value="Школа №1">
+                </datalist>
+            </div>
+            <div class="row">
+                <span class="label-title">Интересующие жанры</span>
+                <div class="options">
+                    <span class="mobile-caption">Интересующие жанры</span>
+                    <span class="opt"><input type="checkbox" id="g1" name="genres" value="Художественная литература"> <label class="inline" for="g1">Художественная</label></span>
+                    <span class="opt"><input type="checkbox" id="g2" name="genres" value="Научная литература"> <label class="inline" for="g2">Научная</label></span>
+                    <span class="opt"><input type="checkbox" id="g3" name="genres" value="Учебная литература"> <label class="inline" for="g3">Учебная</label></span>
+                    <span class="opt"><input type="checkbox" id="g4" name="genres" value="Периодика"> <label class="inline" for="g4">Периодика</label></span>
+                </div>
+            </div>
+            <div class="row">
+                <label for="visits">Посещений в месяц</label>
+                <div class="range-wrap">
+                    <span class="mobile-caption">Посещений в месяц</span>
+                    <input type="range" id="visits" name="visits" min="0" max="30" value="4"
+                           oninput="visitsOut.value = this.value">
+                    <output id="visitsOut" for="visits">4</output>
+                </div>
+            </div>
+            <div class="row">
+                <label for="password">Пароль для личного кабинета <span class="req">*</span></label>
+                <input type="password" id="password" name="password" minlength="6" placeholder="Пароль (не менее 6 символов) *" required>
+            </div>
+            <div class="row">
+                <label for="notes">Примечание</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Примечание"></textarea>
+            </div>
+        </fieldset>
+
+        <div class="agree">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label class="inline" for="agree">С правилами пользования библиотекой ознакомлен(а) и согласен(на) на обработку персональных данных <span class="req">*</span></label>
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="btn btn-primary">Зарегистрировать</button>
+            <button type="reset" class="btn">Очистить</button>
+        </div>
+    </form>
+    <div id="result" class="result" hidden></div>
+</div>
+<script src="validate.js"></script>
+</body>
+</html>

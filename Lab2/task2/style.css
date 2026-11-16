@@ -1,0 +1,121 @@
+/* Lab2, задание 2, вариант 4. Сетка 12 колонок, высота одной ячейки — 150px */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    font-family: Arial, sans-serif;
+}
+
+.layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Базовый блок: чёрная рамка 15px как в образце, текст по центру */
+.b {
+    height: 150px;
+    border: 15px solid #000;
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.b10 { background: #CD5C5C; }
+.b11 { background: #DC143C; }
+.b20 { background: #FFC0CB; }
+.b21 { background: #FF69B4; }
+.b22 { background: #C71585; }
+.b30 { background: #ADFF2F; }
+.b31 { background: #00FF00; }
+.b32 { background: #32CD32; }
+.b33 { background: #00FA9A; }
+.b34 { background: #2E8B57; }
+.b35 { background: #006400; }
+.b36 { background: #9ACD32; }
+.b37 { background: #808000; }
+.b38 { background: #66CDAA; }
+.b39 { background: #556B2F; }
+.b40 { background: #008080; }
+.b50 { background: #FFA07A; }
+.b51 { background: #FF4500; }
+.b60 { background: #BC8F8F; }
+.b61 { background: #F4A460; }
+.b62 { background: #D2691E; }
+.b63 { background: #8B4513; }
+.b64 { background: #A52A2A; }
+
+/* ================= 1200px (десктоп) ================= */
+.r1 { display: flex; }
+.b10, .b11 { flex: 0 0 50%; }
+
+.r2 { display: flex; }
+.b20 { flex: 0 0 66.6667%; height: 300px; }
+.r2-col { flex: 0 0 33.3333%; display: flex; flex-direction: column; }
+
+.r3 { display: flex; }
+.r3-left { flex: 0 0 25%; display: flex; flex-direction: column; }
+.b30 { height: 300px; }
+.r3-right { flex: 0 0 75%; display: flex; flex-direction: column; }
+.r3-row { display: flex; }
+.q { flex: 0 0 25%; }
+.h { flex: 0 0 50%; }
+
+.r4 { display: flex; justify-content: space-around; }
+.b50, .b51 { flex: 0 0 33.3333%; }
+
+.r5 { display: flex; flex-wrap: wrap; }
+.b60, .b62 { flex: 0 0 25%; }
+.b61 { flex: 0 0 50%; }
+.r5-col { flex: 0 0 100%; display: flex; }
+.b63, .b64 { flex: 0 0 50%; }
+
+/* ================= 768px (планшет) ================= */
+@media (max-width: 1199px) {
+    .b { font-size: 14px; }
+
+    .b10 { flex-basis: 66.6667%; }
+    .b11 { flex-basis: 33.3333%; }
+
+    .b20, .r2-col { flex-basis: 50%; }
+
+    .b30 { height: 450px; }
+    .b31 { display: none; }
+    .q, .h { flex-basis: 33.3333%; }
+
+    .b60, .b62 { flex-basis: 33.3333%; height: 300px; }
+    .b61 { display: none; }
+    .r5-col { flex-basis: 33.3333%; flex-direction: column; }
+    .b63, .b64 { flex-basis: auto; }
+}
+
+/* ================= 320px (мобильный) ================= */
+@media (max-width: 767px) {
+    .b { font-size: 12px; }
+
+    .b10 { flex-basis: 75%; }
+    .b11 { flex-basis: 25%; }
+
+    .r2 { flex-wrap: wrap; }
+    .b20 { flex-basis: 100%; }
+    .r2-col { flex-basis: 100%; flex-direction: row; }
+    .b21, .b22 { flex: 0 0 50%; height: 300px; }
+
+    .r3 { flex-direction: column; }
+    .r3-left, .r3-right { flex-basis: auto; }
+    .b30 { height: 150px; }
+    .q, .h { flex-basis: 50%; }
+    .b34, .b37, .b40 { display: none; }
+
+    .b50, .b51 { flex-basis: 50%; }
+
+    .r5 { flex-direction: column; flex-wrap: nowrap; }
+    .b60, .b62 { flex-basis: auto; height: 300px; }
+    .r5-col { flex-basis: auto; }
+}

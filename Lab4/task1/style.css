@@ -1,0 +1,355 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1d2733;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #fff;
+    font-weight: normal;
+}
+
+/* ================= Сцена ================= */
+.scene {
+    position: relative;
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(#5ab0ff 0%, #a8dcff 60%, #d8f1ff 100%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.sun {
+    position: absolute;
+    top: 40px;
+    right: 70px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7b0 0%, #ffd93b 70%);
+    box-shadow: 0 0 40px 15px rgba(255, 217, 59, 0.6);
+}
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 34px;
+    border-radius: 20px;
+    background: #fff;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 46px;
+    height: 46px;
+    top: -24px;
+    left: 14px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 60px;
+    top: -34px;
+    left: 40px;
+}
+
+.cloud-1 { top: 80px; left: 90px; }
+.cloud-2 { top: 130px; left: 420px; transform: scale(0.7); opacity: 0.9; }
+
+.hill {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.hill-1 {
+    width: 600px;
+    height: 260px;
+    left: -150px;
+    bottom: 60px;
+    background: #6dbb4a;
+}
+
+.hill-2 {
+    width: 700px;
+    height: 300px;
+    right: -250px;
+    bottom: 40px;
+    background: #4ea33a;
+}
+
+.tree {
+    position: absolute;
+    left: 640px;
+    bottom: 140px;
+}
+
+.tree .trunk {
+    width: 16px;
+    height: 50px;
+    margin: 0 auto;
+    background: #7a4b25;
+}
+
+.tree .crown {
+    width: 80px;
+    height: 90px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle at 35% 30%, #4fbf47, #2b7a2a);
+}
+
+/* ================= Дорога ================= */
+.road {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background: #4a4a4a;
+    border-top: 8px solid #8c8c8c;
+}
+
+.marking {
+    position: absolute;
+    top: 52px;
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #fff 0 50px, transparent 50px 90px);
+}
+
+/* ================= Автомобиль ================= */
+.car {
+    position: absolute;
+    left: 150px;
+    bottom: 22px;
+    width: 440px;
+    height: 210px;
+}
+
+/* --- кузов --- */
+.body {
+    position: absolute;
+    left: 0;
+    bottom: 40px;
+    width: 440px;
+    height: 90px;
+    z-index: 2;
+    border-radius: 30px 60px 18px 18px / 30px 45px 18px 18px;
+    background: linear-gradient(#ff4b4b 0%, #d61f1f 55%, #a51212 100%);
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.stripe {
+    position: absolute;
+    top: 38px;
+    left: 10px;
+    width: 420px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 3px;
+}
+
+.door-line {
+    position: absolute;
+    top: 6px;
+    width: 2px;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.door-line-1 { left: 190px; }
+.door-line-2 { left: 305px; }
+
+.handle {
+    position: absolute;
+    top: 16px;
+    width: 26px;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.handle-1 { left: 205px; }
+.handle-2 { left: 320px; }
+
+.mirror {
+    position: absolute;
+    top: -12px;
+    left: 318px;
+    width: 22px;
+    height: 14px;
+    border-radius: 6px 10px 2px 2px;
+    background: #b81818;
+}
+
+.headlight {
+    position: absolute;
+    top: 18px;
+    right: 6px;
+    width: 32px;
+    height: 16px;
+    border-radius: 4px 12px 4px 10px;
+    background: radial-gradient(circle at 70% 50%, #fffde0, #ffe36b);
+    box-shadow: 0 0 10px 3px rgba(255, 240, 150, 0.8);
+}
+
+.taillight {
+    position: absolute;
+    top: 16px;
+    left: 4px;
+    width: 14px;
+    height: 22px;
+    border-radius: 6px 3px 3px 6px;
+    background: #7a0000;
+    box-shadow: 0 0 6px #ff3030;
+}
+
+.bumper {
+    position: absolute;
+    bottom: 6px;
+    width: 40px;
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(#e6e6e6, #9a9a9a);
+}
+
+.bumper-front { right: -6px; }
+.bumper-back { left: -6px; }
+
+/* тёмные колёсные арки */
+.arch {
+    position: absolute;
+    bottom: 0;
+    width: 112px;
+    height: 58px;
+    border-radius: 56px 56px 0 0;
+    background: #1b1b1b;
+}
+
+.arch-back { left: 49px; }
+.arch-front { left: 289px; }
+
+/* --- кабина --- */
+.cabin {
+    position: absolute;
+    left: 85px;
+    bottom: 124px;
+    width: 245px;
+    height: 80px;
+    z-index: 1;
+    background: #d61f1f;
+    border-radius: 70px 110px 0 0 / 75px 80px 0 0;
+}
+
+.window {
+    position: absolute;
+    top: 12px;
+    height: 62px;
+    background: linear-gradient(135deg, #e8f7ff 0%, #8fcff5 40%, #4a90c0 100%);
+}
+
+.window-back {
+    left: 22px;
+    width: 92px;
+    border-radius: 55px 4px 0 0 / 55px 4px 0 0;
+}
+
+.window-front {
+    left: 124px;
+    width: 100px;
+    border-radius: 4px 95px 0 0 / 4px 62px 0 0;
+}
+
+.pillar {
+    position: absolute;
+    top: 12px;
+    left: 114px;
+    width: 10px;
+    height: 62px;
+    background: #a51212;
+}
+
+/* --- колёса --- */
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 92px;
+    height: 92px;
+    z-index: 3;
+    border-radius: 50%;
+    background: #222;
+    border: 8px solid #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wheel-back { left: 59px; }
+.wheel-front { left: 299px; }
+
+.rim {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f2f2f2 0%, #a9a9a9 100%);
+    border: 3px solid #666;
+    overflow: hidden;
+}
+
+.spokes {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(#777 0deg 12deg, transparent 12deg 72deg);
+}
+
+.hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #444;
+}
+
+/* --- свет фар и тень --- */
+.light-beam {
+    position: absolute;
+    right: -166px;
+    bottom: 70px;
+    width: 0;
+    height: 0;
+    border-top: 18px solid transparent;
+    border-bottom: 34px solid transparent;
+    border-right: 170px solid rgba(255, 245, 170, 0.45);
+}
+
+.shadow {
+    position: absolute;
+    left: 20px;
+    bottom: -6px;
+    width: 410px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    filter: blur(4px);
+}

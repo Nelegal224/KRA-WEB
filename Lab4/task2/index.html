@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab4 — Задание 2. Электронные часы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Электронные часы</h1>
+
+<!--
+    Ход часов полностью реализован средствами CSS:
+    каждая позиция — «окно» с вертикальной лентой цифр, которая сдвигается
+    через @keyframes + animation + transform: translateY() с функцией steps().
+    JavaScript только строит сегменты цифр и задаёт стартовую задержку (animation-delay),
+    чтобы часы показывали текущее время.
+-->
+<div class="clock" id="clock">
+    <div class="screen">
+        <div class="window hours" data-values="24" data-digits="2" data-period="86400"></div>
+        <div class="colon"><span></span><span></span></div>
+        <div class="window" data-values="6" data-digits="1" data-period="3600"></div>
+        <div class="window" data-values="10" data-digits="1" data-period="600"></div>
+        <div class="colon"><span></span><span></span></div>
+        <div class="window" data-values="6" data-digits="1" data-period="60"></div>
+        <div class="window" data-values="10" data-digits="1" data-period="10"></div>
+    </div>
+    <div class="progress"><div class="progress-bar"></div></div>
+    <div class="labels"><span>ЧАСЫ</span><span>МИНУТЫ</span><span>СЕКУНДЫ</span></div>
+</div>
+
+<div class="themes">
+    <button class="theme" data-theme="green" style="--c:#39ff6a">Зелёный</button>
+    <button class="theme" data-theme="red" style="--c:#ff3b3b">Красный</button>
+    <button class="theme" data-theme="blue" style="--c:#38c8ff">Голубой</button>
+    <button class="theme" data-theme="amber" style="--c:#ffb733">Янтарный</button>
+</div>
+
+<script src="clock.js"></script>
+</body>
+</html>
