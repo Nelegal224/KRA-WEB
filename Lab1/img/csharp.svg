@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+  <polygon points="110,10 205,65 205,175 110,230 15,175 15,65" fill="#68217a"/>
+  <polygon points="110,30 188,75 188,165 110,210 32,165 32,75" fill="#9b4f96"/>
+  <text x="110" y="148" font-family="Arial, sans-serif" font-size="78" font-weight="bold" fill="#fff" text-anchor="middle">C#</text>
+</svg>

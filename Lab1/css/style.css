@@ -1,0 +1,357 @@
+/* Нестандартный шрифт для заголовков, подключён локально */
+@font-face {
+    font-family: "RussoOne";
+    src: url("../fonts/RussoOne-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2b2b2b;
+    background-color: #f3eff6;
+}
+
+h1, h2, h3 {
+    font-family: "RussoOne", Arial, sans-serif;
+    font-weight: normal;
+    color: #68217a;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 30px;
+    border-bottom: 2px solid #9b4f96;
+}
+
+h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* ---------- Шапка и подвал ---------- */
+.page-header {
+    background-color: #68217a;
+    background-image: linear-gradient(135deg, #68217a, #512bd4);
+    padding: 30px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+section, #top {
+    scroll-margin-top: 110px;
+}
+
+.subtitle {
+    text-align: center;
+    text-indent: 0;
+    margin: 5px 0 0;
+    color: #e8d9ee;
+    font-style: italic;
+    word-spacing: 3px;
+}
+
+.page-footer {
+    background-color: #2b2b2b;
+    color: #cccccc;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.page-footer a {
+    color: #c9a0dc;
+}
+
+address {
+    font-style: normal;
+    display: inline;
+}
+
+/* ---------- Основной контейнер ---------- */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 0 20px rgba(104, 33, 122, 0.15);
+}
+
+p {
+    text-indent: 25px;
+    text-align: justify;
+}
+
+a {
+    color: #512bd4;
+    text-decoration: none;
+    transition: color 0.3s, opacity 0.3s;
+    cursor: pointer;
+}
+
+a:hover {
+    color: #9b4f96;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+a:focus {
+    outline: 2px dashed #9b4f96;
+}
+
+/* ---------- Содержание ---------- */
+.toc {
+    background-color: #f8f4fa;
+    border-left: 5px solid #68217a;
+    padding: 10px 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+.toc h2 {
+    margin-top: 0;
+    border-bottom: none;
+}
+
+/* ---------- Изображения ---------- */
+.img-left {
+    float: left;
+    margin: 0 20px 10px 0;
+}
+
+.img-right {
+    float: right;
+    margin: 0 0 10px 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.img-center {
+    clear: both;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.img-center img {
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    font-style: italic;
+    color: #777777;
+    font-size: 13px;
+}
+
+.clear {
+    clear: both;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #c9a0dc;
+    margin: 30px 0;
+}
+
+/* ---------- Списки ---------- */
+.std-list {
+    list-style-type: disc;
+}
+
+.num-list {
+    list-style-type: decimal;
+}
+
+.img-list {
+    list-style-image: url("../img/marker.svg");
+    list-style-position: outside;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+dt {
+    font-weight: bold;
+    color: #68217a;
+}
+
+dd {
+    margin-bottom: 8px;
+}
+
+/* ---------- Строчные элементы ---------- */
+blockquote {
+    margin: 15px 40px;
+    padding: 10px 20px;
+    background-color: #f8f4fa;
+    border-left: 4px solid #9b4f96;
+    font-style: italic;
+}
+
+cite {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+}
+
+mark {
+    background-color: #fff3a8;
+}
+
+kbd {
+    background-color: #eeeeee;
+    border: 1px solid #b4b4b4;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: Consolas, monospace;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    color: #a31515;
+}
+
+abbr {
+    cursor: help;
+}
+
+sup, sub {
+    vertical-align: baseline;
+    position: relative;
+}
+
+sup {
+    top: -0.5em;
+}
+
+.highlight {
+    color: #ffffff;
+    background-color: #9b4f96;
+    padding: 0 5px;
+    border-radius: 3px;
+}
+
+.note p, p.note {
+    text-indent: 0;
+}
+
+/* ---------- Таблица ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 15px 0;
+}
+
+caption {
+    caption-side: top;
+    font-weight: bold;
+    padding: 8px;
+    color: #68217a;
+}
+
+th {
+    background-color: #68217a;
+    color: #ffffff;
+    padding: 10px;
+    border: 1px solid #4d1659;
+    text-align: center;
+}
+
+td {
+    padding: 8px 10px;
+    border: 1px solid #d6c3df;
+    vertical-align: middle;
+}
+
+td:first-child {
+    text-align: center;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f4fa;
+}
+
+tbody tr:hover {
+    background-color: #ecdff2;
+}
+
+td code {
+    color: #68217a;
+}
+
+/* ---------- Подсветка кода (тема Visual Studio Dark+) ---------- */
+pre.code {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 4;
+    line-height: 1.5;
+    font-size: 14px;
+    box-shadow: inset 0 0 0 1px #333333;
+}
+
+pre.code code {
+    color: #d4d4d4;
+}
+
+.kw   { color: #569cd6; }   /* ключевые слова */
+.type { color: #4ec9b0; }   /* типы и классы */
+.ns   { color: #4ec9b0; }   /* пространства имён */
+.fn   { color: #dcdcaa; }   /* методы */
+.var  { color: #9cdcfe; }   /* переменные */
+.str  { color: #ce9178; }   /* строки */
+.num  { color: #b5cea8; }   /* числа */
+.cm   { color: #6a9955; font-style: italic; }   /* комментарии */
+
+/* ---------- Список тегов и свойств ---------- */
+.used-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.used-col {
+    flex: 1 1 300px;
+    background-color: #f8f4fa;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.tags {
+    text-indent: 0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    text-align: left;
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 600px) {
+    .img-left, .img-right {
+        float: none;
+        display: block;
+        margin: 10px auto;
+    }
+}

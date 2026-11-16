@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Язык программирования C#</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="page-header">
+    <h1 id="top">Язык программирования C#</h1>
+    <p class="subtitle">Лабораторная работа №1 &middot; вариант 4</p>
+</header>
+
+<main class="container">
+    <nav class="toc">
+        <h2>Содержание</h2>
+        <ol>
+            <li><a href="#history">История создания</a></li>
+            <li><a href="#overview">Краткий обзор языка</a></li>
+            <li><a href="#versions">Таблица версий C#</a></li>
+            <li><a href="#examples">Примеры кода</a></li>
+            <li><a href="#used">Использованные теги и CSS-свойства</a></li>
+        </ol>
+    </nav>
+
+    <article>
+        <!-- ===================== РАЗДЕЛ 1 ===================== -->
+        <section id="history">
+            <h2>История создания</h2>
+
+            <img class="img-left" src="img/csharp.svg" alt="Логотип C#" width="160">
+
+            <p>
+                <strong>C#</strong> (произносится <q>си шарп</q>) &mdash; объектно-ориентированный язык программирования
+                общего назначения, разработанный в <time datetime="1998">1998</time>&ndash;<time datetime="2001">2001</time>
+                годах группой инженеров компании <a href="https://www.microsoft.com" target="_blank" rel="noopener">Microsoft</a>
+                под руководством <em>Андерса Хейлсберга</em> и <em>Скотта Вильтаумота</em>. Язык создавался как основной
+                язык разработки для платформы <abbr title="Microsoft .NET Framework">.NET</abbr>.
+            </p>
+            <p>
+                Изначально проект носил кодовое название <b>Cool</b> (<i>C-like Object Oriented Language</i>).
+                Позднее название было изменено: символ <kbd>#</kbd> в музыкальной нотации означает
+                <mark>повышение тона на полутон</mark> (диез), что намекает на развитие языков C и C++. Кроме того,
+                знак <q>#</q> можно представить как четыре соединённых знака <q>+</q>, то есть <code>C++++</code>.
+            </p>
+
+            <img class="img-right" src="img/timeline.svg" alt="Хронология версий C#" width="260">
+
+            <p>
+                Первая версия языка &mdash; <strong>C#&nbsp;1.0</strong> &mdash; вышла в январе <time datetime="2002-01">2002</time> года
+                вместе с <em>.NET Framework 1.0</em> и средой Visual Studio .NET. В декабре <time datetime="2001-12">2001</time> года
+                язык был стандартизован ассоциацией <abbr title="European Computer Manufacturers Association">ECMA</abbr>
+                (стандарт ECMA-334), а в <time datetime="2003">2003</time> году &mdash; организацией <abbr title="International Organization for Standardization">ISO</abbr>
+                (ISO/IEC&nbsp;23270).
+            </p>
+            <blockquote>
+                <p>«C# &mdash; это язык, который делает простые вещи простыми, а сложные &mdash; возможными».</p>
+                <cite>&mdash; распространённая характеристика языка в сообществе разработчиков</cite>
+            </blockquote>
+            <p>
+                Важнейшие этапы развития языка:
+            </p>
+            <ul class="std-list">
+                <li><b>2005</b> &mdash; C# 2.0: обобщения (generics), анонимные методы, итераторы <code>yield</code>;</li>
+                <li><b>2007</b> &mdash; C# 3.0: <abbr title="Language Integrated Query">LINQ</abbr>, лямбда-выражения, ключевое слово <code>var</code>;</li>
+                <li><b>2012</b> &mdash; C# 5.0: асинхронное программирование <code>async</code>/<code>await</code>;</li>
+                <li><b>2014</b> &mdash; открытие исходного кода компилятора <a href="https://github.com/dotnet/roslyn" target="_blank" rel="noopener">Roslyn</a>;</li>
+                <li><b>2016</b> &mdash; выход кроссплатформенного .NET Core: C# работает в Windows, Linux и macOS;</li>
+                <li><b>2023</b> &mdash; C# 12 с первичными конструкторами и выражениями коллекций.</li>
+            </ul>
+            <div class="clear"></div>
+        </section>
+
+        <hr>
+
+        <!-- ===================== РАЗДЕЛ 2 ===================== -->
+        <section id="overview">
+            <h2>Краткий обзор языка</h2>
+            <p>
+                C# относится к семье языков с <dfn>C-подобным синтаксисом</dfn>. Из всех таких языков он ближе всего к
+                C++ и Java. Язык имеет <em>статическую строгую типизацию</em>, поддерживает полиморфизм, перегрузку
+                операторов, делегаты, атрибуты, события, свойства, обобщённые типы и методы, итераторы, анонимные функции
+                с поддержкой замыканий, LINQ, исключения и комментарии в формате XML.
+            </p>
+
+            <figure class="img-center">
+                <img src="img/pipeline.svg" alt="Схема компиляции программы на C#" width="600">
+                <figcaption>Рис. 1. Путь программы на C#: исходный код &rarr; CIL &rarr; машинный код</figcaption>
+            </figure>
+
+            <h3>Ключевые особенности</h3>
+            <ul class="img-list">
+                <li>Автоматическая <strong>сборка мусора</strong> (Garbage Collector) освобождает программиста от ручного управления памятью.</li>
+                <li>Единая система типов: все типы наследуются от <code>System.Object</code>.</li>
+                <li>Разделение на <em>значимые</em> (<code>struct</code>) и <em>ссылочные</em> (<code>class</code>) типы.</li>
+                <li>Поддержка функционального стиля: лямбды, сопоставление с образцом, записи <code>record</code>.</li>
+                <li>Кроссплатформенность благодаря <a href="https://dotnet.microsoft.com" target="_blank" rel="noopener">.NET</a>.</li>
+            </ul>
+
+            <h3>Как устроено выполнение программы</h3>
+            <ol class="num-list">
+                <li>Программист пишет исходный код в файлах с расширением <code>.cs</code>.</li>
+                <li>Компилятор Roslyn переводит код в промежуточный язык <abbr title="Common Intermediate Language">CIL</abbr>.</li>
+                <li>Результат упаковывается в сборку (<code>.dll</code> или <code>.exe</code>) вместе с метаданными.</li>
+                <li>При запуске среда <abbr title="Common Language Runtime">CLR</abbr> с помощью <abbr title="Just-In-Time">JIT</abbr>-компилятора превращает CIL в машинный код.</li>
+            </ol>
+
+            <h3>Области применения</h3>
+            <dl>
+                <dt>Веб-разработка</dt>
+                <dd>Фреймворк ASP.NET Core для серверных приложений и Blazor для клиентских.</dd>
+                <dt>Разработка игр</dt>
+                <dd>C# &mdash; основной язык скриптов игрового движка Unity.</dd>
+                <dt>Настольные приложения</dt>
+                <dd>Технологии WinForms, WPF, .NET MAUI.</dd>
+            </dl>
+            <p>
+                Формула популярности проста: H<sub>2</sub>O нужна человеку, а C# &mdash; разработчику
+                под .NET. По индексу TIOBE язык стабильно входит в <span class="highlight">первую пятёрку</span>
+                и в 2023 году получил звание <q>Язык года</q><sup><a href="#note1">[1]</a></sup>.
+            </p>
+            <p class="note" id="note1">
+                <small>[1] Согласно рейтингу <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index</a>.
+                    Устаревшее название платформы: <del>.NET Framework</del> <ins>.NET</ins>.</small>
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- ===================== ТАБЛИЦА ===================== -->
+        <section id="versions">
+            <h2>Таблица версий C#</h2>
+            <table>
+                <caption>Основные версии языка C#</caption>
+                <thead>
+                <tr>
+                    <th>Версия</th>
+                    <th>Год</th>
+                    <th>Платформа</th>
+                    <th>Главные нововведения</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td>1.0</td><td>2002</td><td>.NET Framework 1.0</td><td>Классы, интерфейсы, делегаты, события</td></tr>
+                <tr><td>2.0</td><td>2005</td><td>.NET Framework 2.0</td><td>Обобщения, nullable-типы, итераторы</td></tr>
+                <tr><td>3.0</td><td>2007</td><td>.NET Framework 3.5</td><td>LINQ, лямбда-выражения, <code>var</code></td></tr>
+                <tr><td>5.0</td><td>2012</td><td>.NET Framework 4.5</td><td><code>async</code> / <code>await</code></td></tr>
+                <tr><td>8.0</td><td>2019</td><td>.NET Core 3.0</td><td>Nullable-ссылки, диапазоны, асинхронные потоки</td></tr>
+                <tr><td>12</td><td>2023</td><td>.NET 8</td><td>Первичные конструкторы, выражения коллекций</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- ===================== РАЗДЕЛ 3 ===================== -->
+        <section id="examples">
+            <h2>Примеры кода</h2>
+
+            <h3>Пример 1. Hello, World!</h3>
+            <pre class="code"><code><span class="kw">using</span> <span class="ns">System</span>;
+
+<span class="kw">namespace</span> <span class="ns">HelloApp</span>
+{
+    <span class="kw">class</span> <span class="type">Program</span>
+    {
+        <span class="kw">static void</span> <span class="fn">Main</span>(<span class="kw">string</span>[] <span class="var">args</span>)
+        {
+            <span class="cm">// Вывод строки в консоль</span>
+            <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Hello, World!"</span>);
+        }
+    }
+}</code></pre>
+
+            <h3>Пример 2. Класс со свойствами</h3>
+            <pre class="code"><code><span class="kw">public class</span> <span class="type">Student</span>
+{
+    <span class="kw">public string</span> <span class="var">Name</span> { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public int</span> <span class="var">Course</span> { <span class="kw">get</span>; <span class="kw">set</span>; } = <span class="num">1</span>;
+
+    <span class="kw">public override string</span> <span class="fn">ToString</span>() =&gt;
+        <span class="str">$"Студент </span>{<span class="var">Name</span>}<span class="str">, курс </span>{<span class="var">Course</span>}<span class="str">"</span>;
+}</code></pre>
+
+            <h3>Пример 3. LINQ-запрос</h3>
+            <pre class="code"><code><span class="kw">int</span>[] <span class="var">numbers</span> = { <span class="num">5</span>, <span class="num">12</span>, <span class="num">7</span>, <span class="num">20</span>, <span class="num">3</span> };
+
+<span class="cm">/* Отбираем чётные числа и сортируем их */</span>
+<span class="kw">var</span> <span class="var">even</span> = <span class="kw">from</span> <span class="var">n</span> <span class="kw">in</span> <span class="var">numbers</span>
+           <span class="kw">where</span> <span class="var">n</span> % <span class="num">2</span> == <span class="num">0</span>
+           <span class="kw">orderby</span> <span class="var">n</span>
+           <span class="kw">select</span> <span class="var">n</span>;
+
+<span class="kw">foreach</span> (<span class="kw">var</span> <span class="var">x</span> <span class="kw">in</span> <span class="var">even</span>)
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="var">x</span>); <span class="cm">// 12, 20</span></code></pre>
+
+            <h3>Пример 4. Асинхронный метод</h3>
+            <pre class="code"><code><span class="kw">static async</span> <span class="type">Task</span>&lt;<span class="kw">string</span>&gt; <span class="fn">LoadPageAsync</span>(<span class="kw">string</span> <span class="var">url</span>)
+{
+    <span class="kw">using var</span> <span class="var">client</span> = <span class="kw">new</span> <span class="type">HttpClient</span>();
+    <span class="kw">return await</span> <span class="var">client</span>.<span class="fn">GetStringAsync</span>(<span class="var">url</span>);
+}</code></pre>
+            <p>
+                Чтобы запустить пример, выполните в терминале <kbd>dotnet run</kbd>.
+                Вернуться к <a href="#top">началу статьи</a>.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- ===================== СПИСОК ТЕГОВ И СВОЙСТВ ===================== -->
+        <section id="used">
+            <h2>Использованные теги и CSS-свойства</h2>
+            <aside class="used-wrap">
+                <div class="used-col">
+                    <h3>HTML-теги (58)</h3>
+                    <p class="tags">
+                        html, head, meta, title, link, body, header, nav, main, article, section, aside, footer,
+                        h1, h2, h3, p, a, img, figure, figcaption, div, span, strong, em, b, i, q, mark, abbr,
+                        kbd, code, pre, time, blockquote, cite, dfn, sub, sup, small, del, ins, hr, br, ul, ol, li,
+                        dl, dt, dd, table, caption, thead, tbody, tr, th, td, address
+                    </p>
+                </div>
+                <div class="used-col">
+                    <h3>CSS-свойства (53)</h3>
+                    <p class="tags">
+                        font-family, font-size, font-weight, font-style, color, background-color, background-image,
+                        margin, margin-top, margin-bottom, padding, border, border-top, border-left, border-bottom,
+                        border-radius, border-collapse, border-spacing, width, max-width, height, float, clear, display,
+                        text-align, text-decoration, text-transform, text-indent, text-shadow, line-height,
+                        letter-spacing, word-spacing, list-style-type, list-style-image, list-style-position,
+                        white-space, overflow-x, vertical-align, box-shadow, box-sizing, opacity, transition,
+                        cursor, position, top, z-index, gap, flex-wrap, flex, caption-side, tab-size, outline, scroll-margin-top
+                    </p>
+                </div>
+            </aside>
+        </section>
+    </article>
+</main>
+
+<footer class="page-footer">
+    <address>Автор: студент, вариант 4 &middot; <a href="#top">Наверх &uarr;</a></address>
+    <br>
+    <small>Источник информации: <a href="https://ru.wikipedia.org/wiki/C_Sharp" target="_blank" rel="noopener">Википедия — C#</a></small>
+</footer>
+</body>
+</html>

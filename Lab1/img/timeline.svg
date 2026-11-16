@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="320" viewBox="0 0 300 320">
+  <rect width="300" height="320" rx="14" fill="#1e1e1e"/>
+  <line x1="60" y1="30" x2="60" y2="295" stroke="#569cd6" stroke-width="4"/>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#d4d4d4">
+    <circle cx="60" cy="40" r="9" fill="#4ec9b0"/><text x="80" y="45">1999 — проект «Cool»</text>
+    <circle cx="60" cy="90" r="9" fill="#4ec9b0"/><text x="80" y="95">2002 — C# 1.0</text>
+    <circle cx="60" cy="140" r="9" fill="#4ec9b0"/><text x="80" y="145">2005 — C# 2.0, generics</text>
+    <circle cx="60" cy="190" r="9" fill="#4ec9b0"/><text x="80" y="195">2007 — C# 3.0, LINQ</text>
+    <circle cx="60" cy="240" r="9" fill="#4ec9b0"/><text x="80" y="245">2012 — async/await</text>
+    <circle cx="60" cy="290" r="9" fill="#ce9178"/><text x="80" y="295">2023 — C# 12</text>
+  </g>
+</svg>

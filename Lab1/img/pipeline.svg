@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="150" viewBox="0 0 640 150">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#68217a"/></marker></defs>
+  <rect width="640" height="150" rx="14" fill="#f4eef7"/>
+  <g font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
+    <rect x="20" y="45" width="120" height="60" rx="10" fill="#9b4f96"/><text x="80" y="81" fill="#fff">Код C#</text>
+    <rect x="180" y="45" width="120" height="60" rx="10" fill="#68217a"/><text x="240" y="72" fill="#fff">Компилятор</text><text x="240" y="92" fill="#fff">Roslyn</text>
+    <rect x="340" y="45" width="120" height="60" rx="10" fill="#512bd4"/><text x="400" y="72" fill="#fff">CIL (IL)</text><text x="400" y="92" fill="#fff">сборка .dll</text>
+    <rect x="500" y="45" width="120" height="60" rx="10" fill="#2b2b6b"/><text x="560" y="72" fill="#fff">CLR + JIT</text><text x="560" y="92" fill="#fff">машинный код</text>
+  </g>
+  <g stroke="#68217a" stroke-width="3" marker-end="url(#a)">
+    <line x1="140" y1="75" x2="176" y2="75"/><line x1="300" y1="75" x2="336" y2="75"/><line x1="460" y1="75" x2="496" y2="75"/>
+  </g>
+</svg>
